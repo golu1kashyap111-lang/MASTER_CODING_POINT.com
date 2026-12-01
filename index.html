@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MASTER CODING POINT</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #28efb3;
+    --bg: #070d19;
+    --panel: #111e30;
+    --muted: #9baec3;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: white;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #0b1627;
+    border-bottom: 1px solid #263e52;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--green);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 15px;
+    background: radial-gradient(ellipse at top, #10443e, #070d19 70%);
+}
+
+.hero h1 {
+    font-size: clamp(35px, 7vw, 68px);
+}
+
+.hero span,
+.heading span {
+    color: var(--green);
+}
+
+.hero p {
+    color: var(--muted);
+    margin: 20px 0;
+    line-height: 1.8;
+}
+
+.btn {
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--green);
+    color: #06141b;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.container {
+    width: 92%;
+    max-width: 1250px;
+    margin: 40px auto;
+}
+
+.heading {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #263e52;
+    padding: 25px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--green);
+}
+
+.card .icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.editor {
+    background: var(--panel);
+    border: 1px solid #263e52;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.toolbar {
+    padding: 15px;
+    background: #17283e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tabs, .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.tab {
+    background: #263b52;
+    color: white;
+    padding: 11px 15px;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: var(--green);
+    color: #07111c;
+}
+
+.copy {
+    background: #31506b;
+    color: white;
+}
+
+.reset {
+    background: #a33e50;
+    color: white;
+}
+
+.editor-body {
+    padding: 18px;
+}
+
+#code {
+    width: 100%;
+    height: 340px;
+    resize: vertical;
+    background: #060c17;
+    color: #a6ffdb;
+    border: 1px solid #29465e;
+    border-radius: 9px;
+    padding: 18px;
+    font: 14px/1.7 Consolas, monospace;
+    outline: none;
+}
+
+.output-title {
+    color: var(--green);
+    margin: 22px 0 12px;
+}
+
+#output, #songScreen {
+    background: #060c17;
+    border: 1px solid #29465e;
+    min-height: 100px;
+    padding: 18px;
+    border-radius: 9px;
+    color: #b5f9d9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#preview {
+    width: 100%;
+    height: 320px;
+    background: white;
+    border: 1px solid #29465e;
+    border-radius: 9px;
+    margin-top: 15px;
+}
+
+#songScreen {
+    margin-top: 15px;
+    min-height: 180px;
+    color: var(--green);
+    font-family: monospace;
+    font-size: 18px;
+    line-height: 2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#songSelect {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    background: #17283e;
+    color: white;
+    border: 1px solid var(--green);
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--muted);
+    border-top: 1px solid #263e52;
+    margin-top: 60px;
+}
+
+footer span {
+    color: var(--green);
+}
+
+@media(max-width:650px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 65px 12px;
+    }
+
+    #code {
+        height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚡ MASTER CODING POINT</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#editor">Editor</a>
+        <a href="#songs">Songs</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>MASTER CODING<br>
+        <span>STEP BY STEP</span>
+    </h1>
+
+    <p>
+        Learn Python, C++, Mathematics and Web Development.
+        <br>
+        Practice Coding and Build Your Future.
+    </p>
+
+    <button class="btn"
+        onclick="document.getElementById('courses').scrollIntoView()">
+        START LEARNING →
+    </button>
+</section>
+
+<main class="container">
+
+<section id="courses">
+    <h2 class="heading">Explore <span>Courses</span></h2>
+
+    <div class="cards">
+
+        <div class="card" onclick="load('python')">
+            <div class="icon">🐍</div>
+            <h3>Python Programming</h3>
+            <p>Python basics, projects and animations.</p>
+        </div>
+
+        <div class="card" onclick="load('cpp')">
+            <div class="icon">💻</div>
+            <h3>C++ Programming</h3>
+            <p>Learn C++ and programming logic.</p>
+        </div>
+
+        <div class="card" onclick="load('math')">
+            <div class="icon">📐</div>
+            <h3>Mathematics</h3>
+            <p>Math formulas and calculations.</p>
+        </div>
+
+        <div class="card" onclick="load('song')">
+            <div class="icon">🎵</div>
+            <h3>Song Animation</h3>
+            <p>Beautiful typing animation projects.</p>
+        </div>
+
+        <div class="card" onclick="load('html')">
+            <div class="icon">🌐</div>
+            <h3>Web Development</h3>
+            <p>HTML, CSS and JavaScript projects.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="editor" style="margin-top:65px">
+
+    <h2 class="heading">
+        Online <span>Code Studio</span>
+    </h2>
+
+    <div class="editor">
+
+        <div class="toolbar">
+
+            <div class="tabs">
+                <button class="tab active" onclick="load('python',this)">Python</button>
+                <button class="tab" onclick="load('cpp',this)">C++</button>
+                <button class="tab" onclick="load('math',this)">Math</button>
+                <button class="tab" onclick="load('song',this)">Song</button>
+                <button class="tab" onclick="load('html',this)">HTML</button>
+                <button class="tab" onclick="load('css',this)">CSS</button>
+                <button class="tab" onclick="load('js',this)">JavaScript</button>
+            </div>
+
+            <div class="actions">
+                <button class="btn copy" onclick="copyCode()">COPY</button>
+                <button class="btn reset" onclick="resetCode()">RESET</button>
+                <button class="btn" onclick="runCode()">▶ RUN</button>
+            </div>
+
+        </div>
+
+        <div class="editor-body">
+
+            <textarea id="code"
+                spellcheck="false"
+                placeholder="Write your code here..."></textarea>
+
+            <div id="songControls" class="hidden">
+                <label for="songSelect" style="color:#28efb3">
+                    Choose Song:
+                </label>
+
+                <select id="songSelect">
+                    <option value="sajan">Sajan Sajan</option>
+                    <option value="mujhe">Mujhe Tumse Mohabbat Hai</option>
+                    <option value="kehta">Kehta Hai Pal</option>
+                    <option value="sochta">Sochta Hu Ki Wo Kitne Masoom The</option>
+                </select>
+            </div>
+
+            <h3 class="output-title">OUTPUT CONSOLE</h3>
+
+            <div id="output">
+                Welcome to Master Coding Point!
+            </div>
+
+            <iframe id="preview"
+                class="hidden"
+                title="HTML Live Preview"
+                sandbox="allow-scripts">
+            </iframe>
+
+            <div id="songScreen" class="hidden"></div>
+
+        </div>
+    </div>
+
+    <p style="color:#9baec3;margin-top:15px;font-size:13px">
+        Python and C++ examples are available to edit and copy.
+        Browser execution requires a connected compiler service.
+    </p>
+
+</section>
+
+<section id="songs" style="margin-top:65px">
+
+    <h2 class="heading">My <span>Song Projects</span></h2>
+
+    <div class="cards">
+
+        <div class="card" onclick="load('song')">
+            <div class="icon">🎧</div>
+            <h3>Python Song Typing</h3>
+            <p>Make your own typing animations.</p>
+        </div>
+
+        <div class="card" onclick="load('song')">
+            <div class="icon">💜</div>
+            <h3>Romantic Animation</h3>
+            <p>Colorful text and smooth effects.</p>
+        </div>
+
+        <div class="card" onclick="load('song')">
+            <div class="icon">✨</div>
+            <h3>AKASH GAMING</h3>
+            <p>Custom terminal-style animations.</p>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    © 2026 <span>MASTER CODING POINT</span>
+    <p>Learn • Practice • Create • Innovate 🚀</p>
+</footer>
+
+<script>
+
+const samples = {
+
+python: `# MASTER CODING POINT
+# Python Calculator
+
+name = "Coder"
+
+print("Welcome", name)
+
+a = 25
+b = 15
+
+print("Addition:", a + b)
+print("Subtraction:", a - b)
+print("Multiplication:", a * b)
+print("Division:", a / b)
+`,
+
+cpp: `// MASTER CODING POINT
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    int a = 25;
+    int b = 15;
+
+    cout << "Welcome to Master Coding Point!" << endl;
+
+    cout << "Addition: " << a+b << endl;
+    cout << "Subtraction: " << a-b << endl;
+    cout << "Multiplication: " << a*b << endl;
+
+    return 0;
+}`,
+
+math: `# MATHEMATICS CALCULATOR
+
+a = 100
+b = 20
+
+print("Addition =", a+b)
+print("Subtraction =", a-b)
+print("Multiplication =", a*b)
+print("Division =", a/b)
+
+# Rectangle
+length = 10
+width = 5
+
+area = length * width
+
+print("Rectangle Area =", area)
+`,
+
+song: `import time
+import sys
+
+C1 = '\\033[38;5;147m'
+C2 = '\\033[38;5;175m'
+C3 = '\\033[38;5;180m'
+RESET = '\\033[0m'
+
+lyrics = [
+    ("Welcome to my world", C1),
+    ("Coding is my passion", C2),
+    ("Dream big and work hard", C3),
+    ("Master Coding Point", C1)
+]
+
+def typing(text, color):
+    for char in text:
+        sys.stdout.write(color + char + RESET)
+        sys.stdout.flush()
+        time.sleep(0.06)
+    print()
+
+for line, color in lyrics:
+    typing(line, color)
+    time.sleep(0.7)
+`,
+
+html: `<!DOCTYPE html>
+<html>
+<head>
+<title>My Website</title>
+</head>
+<body>
+<h1>Hello Coder!</h1>
+<p>Welcome to Master Coding Point.</p>
+<button onclick="alert('Great Coding!')">
+Click Me
+</button>
+</body>
+</html>`,
+
+css: `body {
+    background: #07111f;
+    color: #28efb3;
+    font-family: Arial;
+    text-align: center;
+    padding: 40px;
+}
+
+h1 {
+    font-size: 40px;
+}`,
+
+js: `// JavaScript Example
+
+let a = 25;
+let b = 15;
+
+console.log("Addition:", a + b);
+console.log("Multiplication:", a * b);
+
+document.body.innerHTML =
+    "<h1>Hello JavaScript!</h1>";
+`
+};
+
+let current = "python";
+let songTimer = null;
+
+const code = document.getElementById("code");
+const output = document.getElementById("output");
+const preview = document.getElementById("preview");
+const songScreen = document.getElementById("songScreen");
+const songControls = document.getElementById("songControls");
+const songSelect = document.getElementById("songSelect");
+
+function hideResults() {
+    preview.classList.add("hidden");
+    songScreen.classList.add("hidden");
+    songControls.classList.add("hidden");
+    output.classList.remove("hidden");
+
+    if (songTimer) {
+        clearTimeout(songTimer);
+        songTimer = null;
+    }
+}
+
+function load(type, button) {
+
+    current = type;
+    code.value = samples[type];
+
+    hideResults();
+
+    document.querySelectorAll(".tab").forEach(tab => {
+        tab.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        const tab = [...document.querySelectorAll(".tab")]
+            .find(t => t.textContent.toLowerCase() === type);
+
+        if (tab) tab.classList.add("active");
+    }
+
+    output.textContent =
+        type.toUpperCase() + " example loaded successfully!";
+}
+
+function copyCode() {
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code.value)
+        .then(() => {
+            output.textContent = "Code copied successfully!";
+        })
+        .catch(() => fallbackCopy());
+    } else {
+        fallbackCopy();
+    }
+}
+
+function fallbackCopy() {
+    code.select();
+
+    const success = document.execCommand("copy");
+
+    output.textContent = success
+        ? "Code copied successfully!"
+        : "Please select and copy manually.";
+}
+
+function resetCode() {
+    code.value = samples[current];
+    hideResults();
+    output.textContent = "Code reset successfully!";
+}
+
+function runCode() {
+
+    const value = code.value;
+
+    hideResults();
+
+    if (current === "html") {
+
+        preview.classList.remove("hidden");
+        preview.srcdoc = value;
+
+        output.textContent = "HTML Preview is running!";
+
+    }
+
+    else if (current === "css") {
+
+        preview.classList.remove("hidden");
+
+        preview.srcdoc = `
+            <style>${value}</style>
+            <h1>CSS Live Preview</h1>
+            <p>Welcome to Master Coding Point.</p>
+        `;
+
+        output.textContent = "CSS Preview is running!";
+
+    }
+
+    else if (current === "js") {
+
+        preview.classList.remove("hidden");
+
+        const safe = value.replace(/<\/script/gi, "<\\/script");
+
+        preview.srcdoc = `
+            <body style="font-family:Arial;padding:25px">
+            <h2>JavaScript Output</h2>
+            <div id="result"></div>
+            <script>
+                console.log = (...args) => {
+                    document.getElementById("result").innerHTML +=
+                    args.map(x => String(x)).join(" ") + "<br>";
+                };
+
+                try {
+                    ${safe}
+                } catch(e) {
+                    document.getElementById("result").textContent = e;
+                }
+            <\/script>
+            </body>
+        `;
+
+        output.textContent = "JavaScript Preview is running!";
+
+    }
+
+    else if (current === "song") {
+
+        songControls.classList.remove("hidden");
+        songScreen.classList.remove("hidden");
+
+        output.textContent = "Song animation started!";
+
+        const songLines = {
+            sajan: [
+                "Sajan Sajan",
+                "Add your own lyrics here...",
+                "MASTER CODING POINT"
+            ],
+
+            mujhe: [
+                "Mujhe Tumse Mohabbat Hai",
+                "Add your own lyrics here...",
+                "MASTER CODING POINT"
+            ],
+
+            kehta: [
+                "Kehta Hai Pal",
+                "Add your own lyrics here...",
+                "MASTER CODING POINT"
+            ],
+
+            sochta: [
+                "Sochta hu ki wo kitne masoom the",
+                "Kya se kya ho gaye dekhte dekhte"
+            ]
+        };
+
+        const lines = songLines[songSelect.value];
+
+        songScreen.textContent = "";
+
+        let lineIndex = 0;
+        let charIndex = 0;
+
+        function typeNext() {
+
+            if (lineIndex >= lines.length) return;
+
+            if (charIndex < lines[lineIndex].length) {
+
+                songScreen.textContent +=
+                    lines[lineIndex][charIndex];
+
+                charIndex++;
+
+                songTimer = setTimeout(typeNext, 65);
+
+            } else {
+
+                songScreen.textContent += "\n";
+
+                lineIndex++;
+                charIndex = 0;
+
+                songTimer = setTimeout(typeNext, 500);
+            }
+        }
+
+        typeNext();
+
+    }
+
+    else {
+
+        output.textContent =
+            current.toUpperCase() +
+            " code is ready to edit and copy.\n\n" +
+            "To execute this language inside the website, " +
+            "a compiler service is required.";
+
+    }
+}
+
+songSelect.addEventListener("change", () => {
+    if (current === "song") runCode();
+});
+
+load("python");
+
+</script>
+
+</body>
+</html>
